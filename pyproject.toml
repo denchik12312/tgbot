@@ -1,0 +1,46 @@
+[tool.poetry]
+name = "telegram-manicure-bot"
+version = "1.0.0"
+description = "Production-ready Telegram bot for manicure salon management"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "bot"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+aiogram = "^3.7.0"
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.30"}
+asyncpg = "^0.29.0"
+redis = "^5.0.4"
+alembic = "^1.13.1"
+pydantic = "^2.7.1"
+pydantic-settings = "^2.2.1"
+python-dotenv = "^1.0.1"
+apscheduler = "^3.10.4"
+phonenumbers = "^8.13.35"
+aiohttp = "^3.9.5"
+pytz = "^2024.1"  # Добавлено для работы с часовыми поясами
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+pytest-asyncio = "^0.23.6"
+black = "^24.4.2"
+isort = "^5.13.2"
+mypy = "^1.10.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
